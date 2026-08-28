@@ -1,0 +1,22 @@
+name: FPL Weekly Summary
+on:
+  schedule:
+      - cron: '0 9 * * 2'
+        workflow_dispatch:
+        jobs:
+          generate:
+              runs-on: ubuntu-latest
+                  permissions:
+                        contents: write
+                            steps:
+                                  - uses: actions/checkout@v3
+                                        - uses: actions/setup-python@v4
+                                                with:
+                                                          python-version: '3.11'
+                                                                - run: python fpl_weekly_summary.py
+                                                                      - run: |
+                                                                                git config --local user.email "action@github.com"
+                                                                                          git config --local user.name "GitHub Action"
+                                                                                                    git add -A
+                                                                                                              git commit -m "Auto: Generate FPL summary for $(date +%Y-%m-%d)" || true
+                                                                                                                        git push
